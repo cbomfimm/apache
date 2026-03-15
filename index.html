@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Auto Escola Apache — A Melhor CNH do Brasil | Ceilândia, Brasília DF</title>
+<meta name="description" content="Auto Escola Apache em Ceilândia, Brasília. 42 anos no mercado, nota 4,9 no Google, 471+ avaliações. CNH Cat. A e B. Processo rápido, aprovação de primeira."/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ── TOKENS: DARK (default) ── */
+:root,[data-theme="dark"]{
+  --vermelho:#D0131A; --vermelho2:#a80f14;
+  --amarelo:#FFE500;  --amarelo2:#d4bf00;
+  --azul-asa:#1DA1D8; --verde-asa:#3CB84A;
+
+  --bg:#111111; --bg2:#1c1c1c; --bg3:#252525;
+  --txt:#FAFAFA; --txt2:rgba(250,250,250,0.55); --txt3:rgba(250,250,250,0.28);
+  --cinza:#888;
+  --borda:rgba(255,255,255,0.09);
+  --borda-am:rgba(255,229,0,0.28);
+  --card-bg:var(--bg2); --card-borda:rgba(255,229,0,0.18);
+  --feat-bg:rgba(0,0,0,0.25); --feat-ic-bg:rgba(255,229,0,0.08);
+  --chip-bg:rgba(0,0,0,0.3);
+  --addr-bg:rgba(0,0,0,0.25);
+  --input-bg:rgba(0,0,0,0.3);
+  --nav-bg:rgba(17,17,17,0.97);
+  --footer-bg:#0a0a0a;
+  --sobre-vis-bg:linear-gradient(145deg,#080808,#1c1c1c);
+  --sec-tag-color:var(--amarelo);
+  --stat-num-color:var(--amarelo);
+  --theme-icon:"☀️";
+}
+
+/* ── TOKENS: LIGHT ── */
+[data-theme="light"]{
+  --bg:#F5F5F0; --bg2:#FFFFFF; --bg3:#EBEBEB;
+  --txt:#111111; --txt2:rgba(0,0,0,0.6); --txt3:rgba(0,0,0,0.35);
+  --cinza:#666;
+  --borda:rgba(0,0,0,0.1);
+  --borda-am:rgba(208,19,26,0.3);
+  --card-bg:#FFFFFF; --card-borda:rgba(208,19,26,0.2);
+  --feat-bg:rgba(0,0,0,0.04); --feat-ic-bg:rgba(208,19,26,0.07);
+  --chip-bg:rgba(0,0,0,0.04);
+  --addr-bg:rgba(0,0,0,0.04);
+  --input-bg:rgba(0,0,0,0.04);
+  --nav-bg:rgba(245,245,240,0.97);
+  --footer-bg:#1a1a1a;
+  --sobre-vis-bg:linear-gradient(145deg,#e8e8e0,#ffffff);
+  --sec-tag-color:var(--vermelho);
+  --stat-num-color:var(--vermelho);
+  --theme-icon:"🌙";
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;font-weight:400;background:var(--bg);color:var(--txt);overflow-x:hidden;transition:background .35s,color .35s}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 5vw;display:flex;justify-content:space-between;align-items:center;background:var(--nav-bg);backdrop-filter:blur(18px);border-bottom:1px solid var(--borda-am);transition:background .35s,border-color .35s}
+
+/* LOGO APACHE — asas fiéis à imagem */
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt)}
+.logo-wings{width:44px;height:36px;flex-shrink:0}
+.logo-text{display:flex;flex-direction:column;line-height:1}
+.logo-apache{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:3px;color:var(--vermelho)}
+.logo-sub{font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;color:var(--cinza);text-transform:uppercase}
+
+nav ul{list-style:none;display:flex;gap:24px;align-items:center}
+nav ul li a{color:var(--txt2);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+nav ul li a:hover{color:var(--vermelho)}
+.nav-cta{background:var(--vermelho)!important;color:#fff!important;font-weight:700!important;padding:9px 20px;border-radius:7px;font-size:13px!important;transition:background .2s!important}
+.nav-cta:hover{background:var(--vermelho2)!important}
+
+/* THEME TOGGLE */
+.theme-toggle{background:none;border:1px solid var(--borda);border-radius:100px;padding:6px 12px;cursor:pointer;font-size:14px;color:var(--txt2);transition:all .2s;display:flex;align-items:center;gap:6px;font-family:'Barlow',sans-serif}
+.theme-toggle:hover{border-color:var(--borda-am);color:var(--txt)}
+.toggle-label{font-size:12px;font-weight:500}
+
+/* ── HERO ── */
+#inicio{min-height:100vh;padding:128px 5vw 80px;display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;position:relative;overflow:hidden;transition:background .35s}
+#inicio::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(208,19,26,0.07),transparent 65%);pointer-events:none}
+#inicio::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(208,19,26,0.4),transparent)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(208,19,26,0.1);border:1px solid rgba(208,19,26,0.35);padding:5px 13px;border-radius:100px;font-size:11px;color:var(--vermelho);font-weight:700;margin-bottom:20px;letter-spacing:0.8px;text-transform:uppercase}
+.pill-dot{width:6px;height:6px;background:var(--vermelho);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-family:'Bebas Neue',cursive;font-size:clamp(52px,6.5vw,88px);line-height:1.03;letter-spacing:2px;margin-bottom:16px;color:var(--txt)}
+h1 .hl{color:var(--amarelo)}
+[data-theme="light"] h1 .hl{color:var(--vermelho)}
+h1 .muted{color:var(--txt3);font-size:0.52em;display:block;margin-top:8px;letter-spacing:0px;font-weight:600;font-family:'Barlow',sans-serif}
+.hdesc{font-size:18px;color:var(--txt2);line-height:1.72;margin-bottom:30px;max-width:460px}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-a{background:var(--vermelho);color:#fff;font-weight:700;padding:14px 26px;border-radius:9px;border:none;font-size:16px;cursor:pointer;transition:all .2s;font-family:'Bebas Neue',cursive;letter-spacing:1px}
+.btn-a:hover{background:var(--vermelho2);transform:translateY(-2px)}
+.btn-b{background:transparent;color:var(--txt);font-weight:500;padding:14px 26px;border-radius:9px;border:1px solid var(--borda);font-size:14px;cursor:pointer;transition:all .2s;font-family:'Barlow',sans-serif}
+.btn-b:hover{border-color:var(--borda-am);background:var(--feat-bg)}
+.stats-row{display:flex;gap:28px;margin-top:40px;padding-top:30px;border-top:1px solid var(--borda);flex-wrap:wrap}
+.st-num{font-family:'Bebas Neue',cursive;font-size:26px;color:var(--stat-num-color)}
+.st-lab{font-size:12px;color:var(--cinza);margin-top:2px}
+
+/* hero card */
+.hero-card{background:var(--card-bg);border:1px solid var(--card-borda);border-radius:22px;padding:22px;position:relative;transition:background .35s,border-color .35s}
+.hc-live{position:absolute;top:-13px;right:18px;background:var(--bg);border:1px solid var(--borda-am);border-radius:100px;padding:5px 13px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:500;color:var(--txt);transition:background .35s}
+.live-dot{width:7px;height:7px;background:#22c55e;border-radius:50%;box-shadow:0 0 0 3px rgba(34,197,94,0.2)}
+.hc-name{font-family:'Bebas Neue',cursive;font-size:17px;letter-spacing:1px;margin-bottom:3px;color:var(--txt)}
+.hc-sub{font-size:12px;color:var(--cinza);margin-bottom:14px}
+.hc-rating{display:flex;align-items:center;gap:10px;background:rgba(208,19,26,0.06);border:1px solid rgba(208,19,26,0.18);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.hc-r-num{font-family:'Bebas Neue',cursive;font-size:28px;color:var(--amarelo)}
+[data-theme="light"] .hc-r-num{color:var(--vermelho)}
+.hc-stars{color:var(--amarelo);font-size:13px;letter-spacing:1px}
+[data-theme="light"] .hc-stars{color:var(--vermelho)}
+.hc-r-count{font-size:11px;color:var(--cinza)}
+.hc-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.chip{background:var(--chip-bg);border:1px solid var(--borda);border-radius:10px;padding:10px;text-align:center;transition:background .35s}
+.chip .cn{font-family:'Bebas Neue',cursive;font-size:17px;color:var(--vermelho)}
+.chip .cl{font-size:10px;color:var(--cinza);margin-top:2px}
+.hc-addr{font-size:12px;color:var(--txt2);line-height:1.55;padding:10px 12px;background:var(--addr-bg);border-radius:9px;border-left:3px solid var(--vermelho);margin-bottom:14px;transition:background .35s}
+.hc-phone{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.phone-row{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--txt)}
+.phone-row .ico{font-size:15px;width:24px;text-align:center}
+
+/* ── SECTIONS ── */
+section{padding:80px 5vw;transition:background .35s}
+.sec-tag{font-size:11px;color:var(--sec-tag-color);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.sec-h{font-family:'Bebas Neue',cursive;font-size:clamp(36px,4vw,56px);letter-spacing:1.5px;line-height:1.05;margin-bottom:14px;color:var(--txt)}
+.sec-p{font-size:17px;color:var(--txt2);line-height:1.72;max-width:520px}
+
+/* ── SOBRE ── */
+#sobre{background:var(--bg2)}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.feats{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.feat{display:flex;align-items:flex-start;gap:12px;padding:15px;background:var(--feat-bg);border-radius:12px;border:1px solid var(--borda);transition:border-color .2s,background .35s}
+.feat:hover{border-color:var(--borda-am)}
+.feat-ic{width:40px;height:40px;background:var(--feat-ic-bg);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;border:1px solid var(--borda-am)}
+.feat h4{font-family:'Bebas Neue',cursive;letter-spacing:1px;font-size:17px;margin-bottom:3px;color:var(--txt)}
+.feat p{font-size:15px;color:var(--cinza);line-height:1.5}
+.sobre-visual{background:var(--sobre-vis-bg);border:1px solid var(--borda);border-radius:22px;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative;overflow:hidden;transition:background .35s}
+.sv-years{font-family:'Bebas Neue',cursive;font-size:110px;color:rgba(208,19,26,0.07);line-height:1;position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;letter-spacing:4px}
+.sv-name{font-family:'Bebas Neue',cursive;font-size:19px;letter-spacing:3px;color:var(--txt);position:relative;z-index:1}
+.sv-tag{font-size:13px;color:var(--cinza);position:relative;z-index:1}
+.sv-footer{position:absolute;bottom:0;left:0;right:0;background:var(--vermelho);color:#fff;font-family:'Bebas Neue',cursive;font-size:13px;text-align:center;padding:11px;letter-spacing:2px}
+
+/* ── SERVIÇOS ── */
+#servicos{background:var(--bg)}
+.serv-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:42px;gap:20px}
+.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sc{background:var(--card-bg);border:1px solid var(--borda);border-radius:16px;padding:24px;transition:all .28s,background .35s;position:relative;overflow:hidden;cursor:default}
+.sc-line{position:absolute;bottom:0;left:0;height:3px;background:var(--vermelho);width:0;transition:width .3s}
+.sc:hover{border-color:var(--borda-am);transform:translateY(-3px)}
+.sc:hover .sc-line{width:100%}
+.sc-icon{font-size:30px;margin-bottom:16px;display:block}
+.sc h3{font-family:'Bebas Neue',cursive;letter-spacing:1.5px;font-size:19px;margin-bottom:8px;color:var(--txt)}
+.sc p{font-size:15px;color:var(--cinza);line-height:1.62}
+.sc-badge{display:inline-block;margin-top:14px;font-size:11px;background:rgba(208,19,26,0.1);color:var(--vermelho);padding:3px 12px;border-radius:100px;font-weight:700;border:1px solid rgba(208,19,26,0.3);letter-spacing:0.3px}
+.sc-badge.b{background:rgba(29,161,216,0.1);color:var(--azul-asa);border-color:rgba(29,161,216,0.3)}
+
+/* ── DEPOIMENTOS ── */
+#depoimentos{background:var(--bg2)}
+.dep-hd{margin-bottom:42px}
+.dep-rating{display:inline-flex;align-items:center;gap:12px;background:rgba(208,19,26,0.07);border:1px solid rgba(208,19,26,0.2);padding:10px 20px;border-radius:100px;margin-top:14px}
+.dr-num{font-family:'Bebas Neue',cursive;font-size:24px;color:var(--vermelho)}
+.dr-stars{color:var(--amarelo);font-size:15px;letter-spacing:2px}
+[data-theme="light"] .dr-stars{color:var(--vermelho)}
+.dr-label{font-size:12px;color:var(--cinza)}
+.dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dc{background:var(--bg);border:1px solid var(--borda);border-radius:16px;padding:22px;display:flex;flex-direction:column;transition:border-color .22s,background .35s}
+.dc:hover{border-color:var(--borda-am)}
+.dc-stars{color:var(--amarelo);font-size:13px;letter-spacing:2px;margin-bottom:12px}
+[data-theme="light"] .dc-stars{color:var(--vermelho)}
+.dc-text{font-size:15px;color:var(--txt2);line-height:1.7;flex:1;margin-bottom:16px;font-style:italic}
+.dc-author{display:flex;align-items:center;gap:10px}
+.dc-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+.dc-name{font-weight:600;font-size:14px;color:var(--txt)}
+.dc-meta{font-size:11px;color:var(--cinza)}
+.dc-badge{display:inline-block;font-size:10px;background:rgba(34,197,94,0.1);color:#22c55e;padding:2px 8px;border-radius:100px;border:1px solid rgba(34,197,94,0.25);margin-top:2px}
+
+/* ── CONTATO ── */
+#contato{background:var(--bg)}
+.cont-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.cont-infos{display:flex;flex-direction:column;gap:11px;margin-top:26px}
+.ci{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;background:var(--card-bg);border:1px solid var(--borda);border-radius:11px;transition:border-color .2s,background .35s}
+.ci:hover{border-color:var(--borda-am)}
+.ci-ic{font-size:17px;width:30px;text-align:center;flex-shrink:0;padding-top:1px}
+.ci-lab{font-size:11px;color:var(--cinza);margin-bottom:3px}
+.ci-val{font-weight:500;font-size:14px;line-height:1.5;color:var(--txt)}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#000;font-family:'Bebas Neue',cursive;font-size:17px;letter-spacing:1.5px;padding:16px;border-radius:12px;border:none;cursor:pointer;margin-top:20px;width:100%;transition:all .2s}
+.wa-btn:hover{background:#1ebe5a;transform:translateY(-1px)}
+.form-box{background:var(--card-bg);border:1px solid var(--borda);border-radius:20px;padding:28px;transition:background .35s}
+.fb-title{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:2px;margin-bottom:22px;color:var(--txt)}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:12px;color:var(--cinza);margin-bottom:6px;font-weight:500;letter-spacing:0.3px}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--input-bg);border:1px solid var(--borda);border-radius:9px;padding:11px 14px;color:var(--txt);font-family:'Barlow',sans-serif;font-size:14px;outline:none;transition:border-color .2s,background .35s;-webkit-appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(208,19,26,0.5)}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--cinza)}
+.fg select option{background:var(--bg2)}
+.fg textarea{resize:vertical;min-height:86px}
+.fsub{width:100%;background:var(--vermelho);color:#fff;font-family:'Bebas Neue',cursive;font-size:17px;letter-spacing:2px;padding:13px;border-radius:9px;border:none;cursor:pointer;transition:all .2s;margin-top:4px}
+.fsub:hover{background:var(--vermelho2)}
+
+/* ── FOOTER ── */
+footer{background:var(--footer-bg);border-top:1px solid var(--borda);padding:26px 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.f-logo{font-family:'Bebas Neue',cursive;font-size:18px;letter-spacing:2px;margin-bottom:4px;color:#fff}
+.f-logo span{color:var(--vermelho)}
+.f-copy{font-size:12px;color:#666}
+.f-links{display:flex;gap:22px}
+.f-links a{font-size:12px;color:#666;text-decoration:none;transition:color .2s}
+.f-links a:hover{color:var(--amarelo)}
+
+
+/* ── HAMBURGER ── */
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--txt);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* MOBILE MENU DRAWER */
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:99;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Bebas Neue',cursive;font-size:32px;letter-spacing:3px;color:var(--txt);text-decoration:none;padding:12px 32px;border-radius:10px;transition:all .2s;width:100%;text-align:center;max-width:320px}
+.mobile-menu a:hover{background:var(--feat-bg);color:var(--vermelho)}
+.mobile-menu .mob-cta{background:var(--vermelho);color:#fff!important;margin-top:8px}
+
+/* ── RESPONSIVE BREAKPOINTS ── */
+
+/* Tablet — 768px */
+@media(max-width:900px){
+  /* Nav: hide desktop links */
+  nav ul{display:none}
+  .toggle-label{display:none}
+  .hamburger{display:flex}
+
+  /* Hero: stack */
+  #inicio{grid-template-columns:1fr;padding:110px 6vw 60px;gap:36px}
+  #inicio > div:last-child{display:none} /* hide hero card on tablet, show below */
+
+  /* Sections: 1 col grids */
+  .sobre-grid{grid-template-columns:1fr;gap:36px}
+  .serv-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .dep-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .cont-grid{grid-template-columns:1fr;gap:36px}
+  section{padding:60px 6vw}
+}
+
+/* Mobile — 600px */
+@media(max-width:600px){
+  /* Nav */
+  nav{padding:12px 5vw}
+  .logo-apache{font-size:18px;letter-spacing:2px}
+  .logo-sub{font-size:9px}
+  .logo-wings{width:36px;height:29px}
+
+  /* Hero */
+  #inicio{padding:96px 5vw 50px;gap:28px}
+  h1{font-size:clamp(44px,12vw,64px);letter-spacing:1px}
+  .hdesc{font-size:16px}
+  .btn-a,.btn-b{width:100%;text-align:center;justify-content:center;font-size:15px;padding:14px 20px}
+  .hbtns{flex-direction:column}
+  .stats-row{gap:20px}
+  .st-num{font-size:22px}
+
+  /* Hero card (hidden on tablet, show on mobile as stacked block) */
+  #inicio > div:last-child{display:block}
+  .hero-card{border-radius:16px;padding:18px}
+  .hc-chips{grid-template-columns:1fr 1fr}
+
+  /* Sections */
+  section{padding:50px 5vw}
+  .sec-h{font-size:clamp(30px,9vw,44px)}
+  .serv-intro{flex-direction:column;gap:8px}
+  .serv-intro .sec-p{text-align:left!important;max-width:100%}
+
+  /* Serviços: 1 col */
+  .serv-grid{grid-template-columns:1fr;gap:12px}
+
+  /* Depoimentos: 1 col */
+  .dep-grid{grid-template-columns:1fr;gap:12px}
+  .dep-rating{flex-wrap:wrap;gap:8px;padding:10px 16px}
+
+  /* Contato */
+  .wa-btn{font-size:15px;padding:14px}
+  .form-box{padding:20px}
+
+  /* Footer */
+  footer{flex-direction:column;align-items:flex-start;gap:16px;padding:24px 5vw}
+  .f-links{flex-wrap:wrap;gap:14px}
+  .f-copy{font-size:11px}
+
+  /* Map info card: stack */
+  div[style*="justify-content:space-between"]{flex-direction:column;align-items:flex-start!important}
+}
+
+/* Small mobile — 400px */
+@media(max-width:400px){
+  h1{font-size:42px}
+  .logo-apache{font-size:16px}
+  .stats-row{gap:14px}
+  .hc-chips{grid-template-columns:1fr 1fr}
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.pill{animation:fadeUp .5s both}
+h1{animation:fadeUp .5s .07s both}
+.hdesc{animation:fadeUp .5s .14s both}
+.hbtns{animation:fadeUp .5s .21s both}
+.stats-row{animation:fadeUp .5s .28s both}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#inicio">
+    <!-- ASAS fiéis à logo: azul à esquerda, verde à direita, encontram no centro -->
+    <svg class="logo-wings" viewBox="0 0 88 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Asas azuis (esquerda, curvando para baixo-direita) -->
+      <path d="M44 52 Q28 44 14 50 Q22 38 44 36Z" fill="#1DA1D8"/>
+      <path d="M44 52 Q24 40 10 42 Q20 30 44 32Z" fill="#1DA1D8" opacity=".82"/>
+      <path d="M44 52 Q22 36 12 30 Q24 22 44 28Z" fill="#1DA1D8" opacity=".62"/>
+      <path d="M44 52 Q24 30 18 18 Q30 14 44 24Z" fill="#1DA1D8" opacity=".42"/>
+      <path d="M44 52 Q28 26 28 10 Q38 8 44 20Z" fill="#1DA1D8" opacity=".25"/>
+      <!-- Asas verdes (direita, curvando para baixo-esquerda) -->
+      <path d="M44 52 Q60 44 74 50 Q66 38 44 36Z" fill="#3CB84A"/>
+      <path d="M44 52 Q64 40 78 42 Q68 30 44 32Z" fill="#3CB84A" opacity=".82"/>
+      <path d="M44 52 Q66 36 76 30 Q64 22 44 28Z" fill="#3CB84A" opacity=".62"/>
+      <path d="M44 52 Q64 30 70 18 Q58 14 44 24Z" fill="#3CB84A" opacity=".42"/>
+      <path d="M44 52 Q60 26 60 10 Q50 8 44 20Z" fill="#3CB84A" opacity=".25"/>
+    </svg>
+    <div class="logo-text">
+      <span class="logo-apache">APACHE</span>
+      <span class="logo-sub">Auto Escola</span>
+    </div>
+  </a>
+  <ul>
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato" class="nav-cta">Fale Conosco</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:10px">
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">
+      <span id="themeIcon">☀️</span>
+      <span class="toggle-label" id="themeLabel">Modo Claro</span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#inicio" onclick="closeMenu()">Início</a>
+  <a href="#sobre" onclick="closeMenu()">Sobre</a>
+  <a href="#servicos" onclick="closeMenu()">Serviços</a>
+  <a href="#depoimentos" onclick="closeMenu()">Depoimentos</a>
+  <a href="#contato" onclick="closeMenu()" class="mob-cta">Fale Conosco</a>
+</div>
+
+<!-- HERO -->
+<section id="inicio">
+  <div>
+    <div class="pill"><span class="pill-dot"></span>42 anos formando motoristas no DF</div>
+    <h1>A <span class="hl">Melhor CNH</span><br>do Brasil está<br>em Ceilândia.
+      <span class="muted">Auto Escola Apache — Desde 1983</span>
+    </h1>
+    <p class="hdesc">42 anos de experiência, nota 4,9 no Google e centenas de aprovações. CNH Categoria A e B com processo rápido, instrutores dedicados e suporte completo pelo WhatsApp.</p>
+    <div class="hbtns">
+      <button class="btn-a" onclick="window.open('https://wa.me/5561982575763?text=Olá! Gostaria de fazer um orçamento para tirar minha CNH.','_blank')">💬 Solicitar Orçamento</button>
+      <button class="btn-b" onclick="document.getElementById('servicos').scrollIntoView({behavior:'smooth'})">Ver cursos ↓</button>
+    </div>
+    <div class="stats-row">
+      <div><div class="st-num">42 anos</div><div class="st-lab">no mercado</div></div>
+      <div><div class="st-num">4,9 ★</div><div class="st-lab">no Google</div></div>
+      <div><div class="st-num">471+</div><div class="st-lab">avaliações reais</div></div>
+      <div><div class="st-num">16 dias</div><div class="st-lab">menor prazo registrado</div></div>
+    </div>
+  </div>
+  <div style="position:relative">
+    <div class="hero-card">
+      <div class="hc-live"><span class="live-dot"></span>Vagas abertas agora</div>
+      <div class="hc-name">Auto Escola Apache</div>
+      <div class="hc-sub">Ceilândia, Brasília — DF</div>
+      <div class="hc-rating">
+        <div class="hc-r-num">4,9</div>
+        <div>
+          <div class="hc-stars">★★★★★</div>
+          <div class="hc-r-count">471 avaliações no Google</div>
+        </div>
+      </div>
+      <div class="hc-chips">
+        <div class="chip"><div class="cn">42</div><div class="cl">anos de mercado</div></div>
+        <div class="chip"><div class="cn">Cat. AB</div><div class="cl">carro + moto</div></div>
+        <div class="chip"><div class="cn">16d</div><div class="cl">menor prazo</div></div>
+        <div class="chip"><div class="cn">100%</div><div class="cl">pelo WhatsApp</div></div>
+      </div>
+      <div class="hc-addr">📍 St. M CNM 02 Bloco C Lotes 5/6, Sala 103<br>Ceilândia, Brasília – DF, 72210-503</div>
+      <div class="hc-phone">
+        <div class="phone-row"><span class="ico">📞</span>(61) 3371-8943</div>
+        <div class="phone-row"><span class="ico">📱</span>(61) 98257-5763</div>
+      </div>
+      <button class="btn-a" style="width:100%;font-size:15px;padding:12px" onclick="window.open('https://wa.me/5561982575763?text=Olá! Gostaria de fazer um orçamento.','_blank')">💬 Chamar no WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-grid">
+    <div>
+      <div class="sec-tag">Sobre nós</div>
+      <h2 class="sec-h">42 anos formando<br>motoristas no DF</h2>
+      <p class="sec-p">A Auto Escola Apache é referência em Ceilândia há mais de quatro décadas. Com uma equipe comprometida — da Mirian no atendimento aos instrutores Edísio e Railton — garantimos um processo tranquilo, ágil e com aprovação de primeira.</p>
+      <div class="feats">
+        <div class="feat"><div class="feat-ic">🏆</div><div><h4>Processo ultrarrápido</h4><p>Alunos aprovados em tempo recorde — um deles tirou a CNH completa em apenas 16 dias!</p></div></div>
+        <div class="feat"><div class="feat-ic">👨‍🏫</div><div><h4>Instrutores nota 10</h4><p>Edísio e Railton: pacientes, experientes e com a melhor didática segundo nossos alunos.</p></div></div>
+        <div class="feat"><div class="feat-ic">💬</div><div><h4>Atendimento pelo WhatsApp</h4><p>A Mirian responde super rápido e acompanha todo o seu processo de perto, do início ao fim.</p></div></div>
+        <div class="feat"><div class="feat-ic">✅</div><div><h4>Aprovação de primeira</h4><p>Treino focado exatamente no que cai na prova. Você chega confiante no dia do exame.</p></div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="border-radius:18px;overflow:hidden;border:1px solid var(--borda);position:relative">
+        <iframe
+          src="https://maps.google.com/maps?q=Auto+Escola+Apache+Ceil%C3%A2ndia+DF+72210-503&output=embed&z=16"
+          width="100%" height="300"
+          style="border:0;display:block"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localização Auto Escola Apache">
+        </iframe>
+        <div style="position:absolute;top:12px;left:12px;background:var(--vermelho);color:#fff;font-family:'Bebas Neue',cursive;font-size:13px;letter-spacing:1.5px;padding:6px 14px;border-radius:100px;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,0.3)">
+          📍 Nossa localização
+        </div>
+      </div>
+      <div style="background:var(--card-bg);border:1px solid var(--borda);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:background .35s">
+        <div>
+          <div style="font-family:'Bebas Neue',cursive;font-size:16px;letter-spacing:1px;color:var(--txt);margin-bottom:4px">Auto Escola Apache</div>
+          <div style="font-size:12px;color:var(--cinza);line-height:1.6">St. M CNM 02 Bloco C Lotes 5/6, Sala 103<br>Ceilândia, Brasília – DF, 72210-503</div>
+        </div>
+        <a href="https://maps.google.com/?q=Auto+Escola+Apache+Ceilândia+DF" target="_blank"
+           style="flex-shrink:0;background:var(--vermelho);color:#fff;font-family:'Bebas Neue',cursive;font-size:14px;letter-spacing:1px;padding:10px 18px;border-radius:9px;text-decoration:none;white-space:nowrap"
+           onmouseover="this.style.background='#a80f14'" onmouseout="this.style.background='var(--vermelho)'">
+          Abrir Maps ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="serv-intro">
+    <div>
+      <div class="sec-tag">Nossos cursos</div>
+      <h2 class="sec-h">O que oferecemos</h2>
+    </div>
+    <p class="sec-p" style="max-width:300px;text-align:right;margin:0">Trabalhamos com CNH Cat. A e B. Foco total em fazer você ser aprovado.</p>
+  </div>
+  <div class="serv-grid">
+    <div class="sc"><div class="sc-line"></div>
+      <span class="sc-icon">🚗</span>
+      <h3>Categoria B — Carro</h3>
+      <p>Habilitação completa para veículos de passeio. Teoria, simulador e aulas práticas com o instrutor Edísio em percursos variados por Ceilândia.</p>
+      <span class="sc-badge">+ Popular</span>
+    </div>
+    <div class="sc"><div class="sc-line"></div>
+      <span class="sc-icon">🏍️</span>
+      <h3>Categoria A — Moto</h3>
+      <p>Habilitação para motocicletas com o instrutor Railton. Pista de manobras e percurso supervisionado.</p>
+      <span class="sc-badge b">Recomendado</span>
+    </div>
+    <div class="sc"><div class="sc-line"></div>
+      <span class="sc-icon">🚘</span>
+      <h3>Categoria AB — Combo</h3>
+      <p>Faça as categorias A e B juntas e economize! Processo otimizado com Edísio e Railton para você sair habilitado em carro e moto.</p>
+      <span class="sc-badge">Combo 🚗🏍️</span>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="dep-hd">
+    <div class="sec-tag">Depoimentos</div>
+    <h2 class="sec-h">O que dizem nossos alunos</h2>
+    <div class="dep-rating">
+      <span class="dr-num">4,9</span>
+      <span class="dr-stars">★★★★★</span>
+      <span class="dr-label">471+ avaliações reais no Google</span>
+    </div>
+  </div>
+  <div class="dep-grid">
+    <div class="dc">
+      <div class="dc-stars">★★★★★</div>
+      <p class="dc-text">"Terminei meu processo da CNH no Brasil em 16 dias! Fui bem acompanhado e bem atendido. O instrutor é profissional e muito bom. Todo o serviço prestado foi excelente."</p>
+      <div class="dc-author">
+        <div class="dc-av" style="background:rgba(208,19,26,0.15);color:#D0131A">LE</div>
+        <div><div class="dc-name">Lander Emmanuel</div><div class="dc-meta">1 mês atrás</div><span class="dc-badge">CNH em 16 dias! 🏆</span></div>
+      </div>
+    </div>
+    <div class="dc">
+      <div class="dc-stars">★★★★★</div>
+      <p class="dc-text">"A Mirian responde super rápido, o sr. Edísio foi excelente — em 20 aulas me tirou do zero e me levou à aprovação de primeira. Railton com a maior calma e dinâmica. Amei!"</p>
+      <div class="dc-author">
+        <div class="dc-av" style="background:rgba(29,161,216,0.15);color:#1DA1D8">BO</div>
+        <div><div class="dc-name">Bruna Oliveira</div><div class="dc-meta">4 meses atrás</div><span class="dc-badge">Aprovada de primeira ✓</span></div>
+      </div>
+    </div>
+    <div class="dc">
+      <div class="dc-stars">★★★★★</div>
+      <p class="dc-text">"Instrutores muito atenciosos, aulas bem explicadas e treino focado exatamente no que cai na prova. Me senti confiante no dia do exame. Passei de primeira! Recomendo!"</p>
+      <div class="dc-author">
+        <div class="dc-av" style="background:rgba(60,184,74,0.15);color:#3CB84A">FL</div>
+        <div><div class="dc-name">flymiker</div><div class="dc-meta">2 meses atrás</div><span class="dc-badge">1ª tentativa ✓</span></div>
+      </div>
+    </div>
+    <div class="dc">
+      <div class="dc-stars">★★★★★</div>
+      <p class="dc-text">"Em apenas dois meses já estava com minha CNH em mãos! O processo foi rápido e a autoescola é muito boa mesmo. Recomendação máxima — não poderia estar mais satisfeito!"</p>
+      <div class="dc-author">
+        <div class="dc-av" style="background:rgba(168,85,247,0.15);color:#c4b5fd">MA</div>
+        <div><div class="dc-name">Marcos Aguiar</div><div class="dc-meta">3 meses atrás</div><span class="dc-badge">CNH em 2 meses</span></div>
+      </div>
+    </div>
+    <div class="dc">
+      <div class="dc-stars">★★★★★</div>
+      <p class="dc-text">"Tive um excelente atendimento pela Mirian, e uma imensa gratidão ao instrutor Edísio que sempre esteve de bom humor e com muita paciência. Só gratidão!!!"</p>
+      <div class="dc-author">
+        <div class="dc-av" style="background:rgba(244,63,94,0.15);color:#fda4af">AS</div>
+        <div><div class="dc-name">Amanda Saboia</div><div class="dc-meta">3 meses atrás</div><span class="dc-badge">Aprovada ✓</span></div>
+      </div>
+    </div>
+    <div class="dc">
+      <div class="dc-stars">★★★★★</div>
+      <p class="dc-text">"Muito boa Auto Escola, sempre disponíveis a ajudar. Consegui fazer as aulas rapidamente e inclusive adiantar algumas. Os instrutores são bons e fazem aprender rápido."</p>
+      <div class="dc-author">
+        <div class="dc-av" style="background:rgba(255,229,0,0.15);color:#D0131A">JP</div>
+        <div><div class="dc-name">Jonas Pimentel</div><div class="dc-meta">3 meses atrás · Local Guide</div><span class="dc-badge">Google Local Guide ⭐</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="cont-grid">
+    <div>
+      <div class="sec-tag">Contato</div>
+      <h2 class="sec-h">Fale com a Apache</h2>
+      <p class="sec-p">Faça seu orçamento agora mesmo. A Mirian e toda a equipe estão prontos para te atender pelo WhatsApp ou presencialmente!</p>
+      <div class="cont-infos">
+        <div class="ci"><div class="ci-ic">📍</div><div><div class="ci-lab">Endereço</div><div class="ci-val">St. M CNM 02 Bloco C Lotes 5/6, Sala 103<br>Ceilândia, Brasília – DF, 72210-503</div></div></div>
+        <div class="ci"><div class="ci-ic">📞</div><div><div class="ci-lab">Telefone fixo</div><div class="ci-val">(61) 3371-8943</div></div></div>
+        <div class="ci"><div class="ci-ic">📱</div><div><div class="ci-lab">WhatsApp / Celular</div><div class="ci-val">(61) 98257-5763</div></div></div>
+        <div class="ci"><div class="ci-ic">🕐</div><div><div class="ci-lab">Horário de funcionamento</div><div class="ci-val">Seg–Sex: 8h–18h &nbsp;|&nbsp; Sáb: 8h–12h</div></div></div>
+        <div class="ci"><div class="ci-ic">⭐</div><div><div class="ci-lab">Avaliação no Google</div><div class="ci-val">4,9 estrelas · 471+ avaliações</div></div></div>
+      </div>
+      <button class="wa-btn" onclick="window.open('https://wa.me/5561982575763?text=Olá! Gostaria de fazer um orçamento para tirar minha CNH.','_blank')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+        Chamar no WhatsApp — (61) 98257-5763
+      </button>
+    </div>
+    <div class="form-box">
+      <div class="fb-title">Solicitar orçamento</div>
+      <div class="fg"><label>Seu nome completo</label><input type="text" placeholder="Ex: Maria da Silva"/></div>
+      <div class="fg"><label>Curso de interesse</label>
+        <select>
+          <option value="">Selecione um curso...</option>
+          <option>Categoria B — Carro (1ª habilitação)</option>
+          <option>Categoria A — Moto (1ª habilitação)</option>
+          <option>Categorias AB — Carro e Moto juntos 🚗🏍️</option>
+        </select>
+      </div>
+      <div class="fg"><label>Mensagem (opcional)</label><textarea placeholder="Dúvidas, horários disponíveis, informações sobre o processo..."></textarea></div>
+      <button class="fsub" onclick="
+        const n=this.closest('.form-box').querySelector('input[type=text]').value;
+        const s=this.closest('.form-box').querySelector('select').value;
+        const m=this.closest('.form-box').querySelector('textarea').value;
+        const txt=encodeURIComponent('Olá! Quero fazer um orçamento.\nNome: '+n+'\nCurso: '+s+(m?'\nMensagem: '+m:''));
+        window.open('https://wa.me/5561982575763?text='+txt,'_blank');
+      ">Enviar pelo WhatsApp ➜</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="f-logo">Auto Escola <span>Apache</span></div>
+    <div class="f-copy">© 2025 Auto Escola Apache — Ceilândia, Brasília, DF. 42 anos formando motoristas.</div>
+  </div>
+  <div class="f-links">
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="#contato">Contato</a>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  const btn=document.getElementById('hamburger');
+  const menu=document.getElementById('mobileMenu');
+  btn.classList.toggle('open');
+  menu.classList.toggle('open');
+  document.body.style.overflow=menu.classList.contains('open')?'hidden':'';
+}
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.body.style.overflow='';
+}
+function toggleTheme(){
+  const html=document.documentElement;
+  const isDark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',isDark?'light':'dark');
+  document.getElementById('themeIcon').textContent=isDark?'🌙':'☀️';
+  document.getElementById('themeLabel').textContent=isDark?'Modo Escuro':'Modo Claro';
+  localStorage.setItem('apache-theme',isDark?'light':'dark');
+}
+// Restore saved preference
+(function(){
+  const saved=localStorage.getItem('apache-theme');
+  if(saved&&saved==='light'){
+    document.documentElement.setAttribute('data-theme','light');
+    document.getElementById('themeIcon').textContent='🌙';
+    document.getElementById('themeLabel').textContent='Modo Escuro';
+  }
+})();
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
